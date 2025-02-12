@@ -328,19 +328,19 @@ TEST(test_layer_settings_util, is_float) {
 }
 
 TEST(test_layer_settings_util, ToUint32) {
-    EXPECT_EQ(24, vl::ToUint32("24"));
-    EXPECT_EQ(3000300000, vl::ToUint32("3000300000"));
-    EXPECT_EQ(15, vl::ToUint32("0xF"));
-    EXPECT_EQ(15, vl::ToUint32("0XF"));
-    EXPECT_EQ(4294967295, vl::ToUint32("0xFFFFFFFF"));
+    EXPECT_EQ(24u, vl::ToUint32("24"));
+    EXPECT_EQ(3000300000u, vl::ToUint32("3000300000"));
+    EXPECT_EQ(15u, vl::ToUint32("0xF"));
+    EXPECT_EQ(15u, vl::ToUint32("0XF"));
+    EXPECT_EQ(4294967295u, vl::ToUint32("0xFFFFFFFF"));
 }
 
 TEST(test_layer_settings_util, ToUint64) {
-    EXPECT_EQ(24, vl::ToUint64("24"));
-    EXPECT_EQ(3000300000, vl::ToUint64("3000300000"));
-    EXPECT_EQ(15, vl::ToUint64("0xF"));
-    EXPECT_EQ(15, vl::ToUint64("0XF"));
-    EXPECT_EQ(4294967295, vl::ToUint64("0xFFFFFFFF"));
+    EXPECT_EQ(24ull, vl::ToUint64("24"));
+    EXPECT_EQ(3000300000ull, vl::ToUint64("3000300000"));
+    EXPECT_EQ(15ull, vl::ToUint64("0xF"));
+    EXPECT_EQ(15ull, vl::ToUint64("0XF"));
+    EXPECT_EQ(4294967295ull, vl::ToUint64("0xFFFFFFFF"));
     EXPECT_EQ(4294967296ull, vl::ToUint64("0x100000000"));
 }
 
@@ -408,176 +408,175 @@ TEST(test_layer_settings_util, to_framesets) {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("0");
         EXPECT_EQ(1, framesets.size());
 
-        EXPECT_EQ(0, framesets[0].first);
-        EXPECT_EQ(1, framesets[0].count);
-        EXPECT_EQ(1, framesets[0].step);
+        EXPECT_EQ(0u, framesets[0].first);
+        EXPECT_EQ(1u, framesets[0].count);
+        EXPECT_EQ(1u, framesets[0].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("76");
         EXPECT_EQ(1, framesets.size());
 
-        EXPECT_EQ(76, framesets[0].first);
-        EXPECT_EQ(1, framesets[0].count);
-        EXPECT_EQ(1, framesets[0].step);
+        EXPECT_EQ(76u, framesets[0].first);
+        EXPECT_EQ(1u, framesets[0].count);
+        EXPECT_EQ(1u, framesets[0].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("0-2");
         EXPECT_EQ(1, framesets.size());
 
-        EXPECT_EQ(0, framesets[0].first);
-        EXPECT_EQ(2, framesets[0].count);
-        EXPECT_EQ(1, framesets[0].step);
+        EXPECT_EQ(0u, framesets[0].first);
+        EXPECT_EQ(2u, framesets[0].count);
+        EXPECT_EQ(1u, framesets[0].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("0-2,6,7");
         EXPECT_EQ(3, framesets.size());
 
-        EXPECT_EQ(0, framesets[0].first);
-        EXPECT_EQ(2, framesets[0].count);
-        EXPECT_EQ(1, framesets[0].step);
+        EXPECT_EQ(0u, framesets[0].first);
+        EXPECT_EQ(2u, framesets[0].count);
+        EXPECT_EQ(1u, framesets[0].step);
 
-        EXPECT_EQ(6, framesets[1].first);
-        EXPECT_EQ(1, framesets[1].count);
-        EXPECT_EQ(1, framesets[1].step);
+        EXPECT_EQ(6u, framesets[1].first);
+        EXPECT_EQ(1u, framesets[1].count);
+        EXPECT_EQ(1u, framesets[1].step);
 
-        EXPECT_EQ(7, framesets[2].first);
-        EXPECT_EQ(1, framesets[2].count);
-        EXPECT_EQ(1, framesets[2].step);
+        EXPECT_EQ(7u, framesets[2].first);
+        EXPECT_EQ(1u, framesets[2].count);
+        EXPECT_EQ(1u, framesets[2].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("0-2,6-7");
         EXPECT_EQ(2, framesets.size());
 
-        EXPECT_EQ(0, framesets[0].first);
-        EXPECT_EQ(2, framesets[0].count);
-        EXPECT_EQ(1, framesets[0].step);
+        EXPECT_EQ(0u, framesets[0].first);
+        EXPECT_EQ(2u, framesets[0].count);
+        EXPECT_EQ(1u, framesets[0].step);
 
-        EXPECT_EQ(6, framesets[1].first);
-        EXPECT_EQ(7, framesets[1].count);
-        EXPECT_EQ(1, framesets[1].step);
+        EXPECT_EQ(6u, framesets[1].first);
+        EXPECT_EQ(7u, framesets[1].count);
+        EXPECT_EQ(1u, framesets[1].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("1-2,60,70");
         EXPECT_EQ(3, framesets.size());
 
-        EXPECT_EQ(1, framesets[0].first);
-        EXPECT_EQ(2, framesets[0].count);
-        EXPECT_EQ(1, framesets[0].step);
+        EXPECT_EQ(1u, framesets[0].first);
+        EXPECT_EQ(2u, framesets[0].count);
+        EXPECT_EQ(1u, framesets[0].step);
 
-        EXPECT_EQ(60, framesets[1].first);
-        EXPECT_EQ(1, framesets[1].count);
-        EXPECT_EQ(1, framesets[1].step);
+        EXPECT_EQ(60u, framesets[1].first);
+        EXPECT_EQ(1u, framesets[1].count);
+        EXPECT_EQ(1u, framesets[1].step);
 
-        EXPECT_EQ(70, framesets[2].first);
-        EXPECT_EQ(1, framesets[2].count);
-        EXPECT_EQ(1, framesets[2].step);
+        EXPECT_EQ(70u, framesets[2].first);
+        EXPECT_EQ(1u, framesets[2].count);
+        EXPECT_EQ(1u, framesets[2].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("10-20,60,70");
         EXPECT_EQ(3, framesets.size());
 
-        EXPECT_EQ(10, framesets[0].first);
-        EXPECT_EQ(20, framesets[0].count);
-        EXPECT_EQ(1, framesets[0].step);
+        EXPECT_EQ(10u, framesets[0].first);
+        EXPECT_EQ(20u, framesets[0].count);
+        EXPECT_EQ(1u, framesets[0].step);
 
-        EXPECT_EQ(60, framesets[1].first);
-        EXPECT_EQ(1, framesets[1].count);
-        EXPECT_EQ(1, framesets[1].step);
+        EXPECT_EQ(60u, framesets[1].first);
+        EXPECT_EQ(1u, framesets[1].count);
+        EXPECT_EQ(1u, framesets[1].step);
 
-        EXPECT_EQ(70, framesets[2].first);
-        EXPECT_EQ(1, framesets[2].count);
-        EXPECT_EQ(1, framesets[2].step);
+        EXPECT_EQ(70u, framesets[2].first);
+        EXPECT_EQ(1u, framesets[2].count);
+        EXPECT_EQ(1u, framesets[2].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("1-8-2");
         EXPECT_EQ(1, framesets.size());
 
-        EXPECT_EQ(1, framesets[0].first);
-        EXPECT_EQ(8, framesets[0].count);
-        EXPECT_EQ(2, framesets[0].step);
+        EXPECT_EQ(1u, framesets[0].first);
+        EXPECT_EQ(8u, framesets[0].count);
+        EXPECT_EQ(2u, framesets[0].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("1-8-2,0");
         EXPECT_EQ(2, framesets.size());
 
-        EXPECT_EQ(1, framesets[0].first);
-        EXPECT_EQ(8, framesets[0].count);
-        EXPECT_EQ(2, framesets[0].step);
+        EXPECT_EQ(1u, framesets[0].first);
+        EXPECT_EQ(8u, framesets[0].count);
+        EXPECT_EQ(2u, framesets[0].step);
 
-        EXPECT_EQ(0, framesets[1].first);
-        EXPECT_EQ(1, framesets[1].count);
-        EXPECT_EQ(1, framesets[1].step);
+        EXPECT_EQ(0u, framesets[1].first);
+        EXPECT_EQ(1u, framesets[1].count);
+        EXPECT_EQ(1u, framesets[1].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("1-8-2,10-20-5");
         EXPECT_EQ(2, framesets.size());
 
-        EXPECT_EQ(1, framesets[0].first);
-        EXPECT_EQ(8, framesets[0].count);
-        EXPECT_EQ(2, framesets[0].step);
+        EXPECT_EQ(1u, framesets[0].first);
+        EXPECT_EQ(8u, framesets[0].count);
+        EXPECT_EQ(2u, framesets[0].step);
 
-        EXPECT_EQ(10, framesets[1].first);
-        EXPECT_EQ(20, framesets[1].count);
-        EXPECT_EQ(5, framesets[1].step);
+        EXPECT_EQ(10u, framesets[1].first);
+        EXPECT_EQ(20u, framesets[1].count);
+        EXPECT_EQ(5u, framesets[1].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("1-8,10-20-5");
         EXPECT_EQ(2, framesets.size());
 
-        EXPECT_EQ(1, framesets[0].first);
-        EXPECT_EQ(8, framesets[0].count);
-        EXPECT_EQ(1, framesets[0].step);
+        EXPECT_EQ(1u, framesets[0].first);
+        EXPECT_EQ(8u, framesets[0].count);
+        EXPECT_EQ(1u, framesets[0].step);
 
-        EXPECT_EQ(10, framesets[1].first);
-        EXPECT_EQ(20, framesets[1].count);
-        EXPECT_EQ(5, framesets[1].step);
+        EXPECT_EQ(10u, framesets[1].first);
+        EXPECT_EQ(20u, framesets[1].count);
+        EXPECT_EQ(5u, framesets[1].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("1-8-2,10-20-1");
         EXPECT_EQ(2, framesets.size());
 
-        EXPECT_EQ(1, framesets[0].first);
-        EXPECT_EQ(8, framesets[0].count);
-        EXPECT_EQ(2, framesets[0].step);
+        EXPECT_EQ(1u, framesets[0].first);
+        EXPECT_EQ(8u, framesets[0].count);
+        EXPECT_EQ(2u, framesets[0].step);
 
-        EXPECT_EQ(10, framesets[1].first);
-        EXPECT_EQ(20, framesets[1].count);
-        EXPECT_EQ(1, framesets[1].step);
+        EXPECT_EQ(10u, framesets[1].first);
+        EXPECT_EQ(20u, framesets[1].count);
+        EXPECT_EQ(1u, framesets[1].step);
     }
 
     {
         std::vector<VkuFrameset> framesets = vl::ToFrameSets("1,2,3,4");
         EXPECT_EQ(4, framesets.size());
 
-        EXPECT_EQ(1, framesets[0].first);
-        EXPECT_EQ(1, framesets[0].count);
-        EXPECT_EQ(1, framesets[0].step);
+        EXPECT_EQ(1u, framesets[0].first);
+        EXPECT_EQ(1u, framesets[0].count);
+        EXPECT_EQ(1u, framesets[0].step);
 
-        EXPECT_EQ(2, framesets[1].first);
-        EXPECT_EQ(1, framesets[1].count);
-        EXPECT_EQ(1, framesets[1].step);
+        EXPECT_EQ(2u, framesets[1].first);
+        EXPECT_EQ(1u, framesets[1].count);
+        EXPECT_EQ(1u, framesets[1].step);
 
-        EXPECT_EQ(3, framesets[2].first);
-        EXPECT_EQ(1, framesets[2].count);
-        EXPECT_EQ(1, framesets[2].step);
+        EXPECT_EQ(3u, framesets[2].first);
+        EXPECT_EQ(1u, framesets[2].count);
+        EXPECT_EQ(1u, framesets[2].step);
 
-        EXPECT_EQ(4, framesets[3].first);
-        EXPECT_EQ(1, framesets[3].count);
-        EXPECT_EQ(1, framesets[3].step);
+        EXPECT_EQ(4u, framesets[3].first);
+        EXPECT_EQ(1u, framesets[3].count);
+        EXPECT_EQ(1u, framesets[3].step);
     }
 }
-
 
 TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     std::vector<VkLayerSettingEXT> settings;
@@ -588,7 +587,7 @@ TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     setting_bool_value.pSettingName = "bool_value";
     setting_bool_value.type = VK_LAYER_SETTING_TYPE_BOOL32_EXT;
     setting_bool_value.pValues = &value_bool;
-    setting_bool_value.count = 1;
+    setting_bool_value.valueCount = 1;
     settings.push_back(setting_bool_value);
 
     std::int32_t value_int32 = 76;
@@ -597,7 +596,7 @@ TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     setting_int32_value.pSettingName = "int32_value";
     setting_int32_value.type = VK_LAYER_SETTING_TYPE_INT32_EXT;
     setting_int32_value.pValues = &value_int32;
-    setting_int32_value.count = 1;
+    setting_int32_value.valueCount = 1;
     settings.push_back(setting_int32_value);
 
     std::int64_t value_int64 = static_cast<int64_t>(1) << static_cast<int64_t>(40);
@@ -606,7 +605,7 @@ TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     setting_int64_value.pSettingName = "int64_value";
     setting_int64_value.type = VK_LAYER_SETTING_TYPE_INT64_EXT;
     setting_int64_value.pValues = &value_int64;
-    setting_int64_value.count = 1;
+    setting_int64_value.valueCount = 1;
     settings.push_back(setting_int64_value);
 
     std::uint32_t value_uint32 = 76u;
@@ -615,7 +614,7 @@ TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     setting_uint32_value.pSettingName = "uint32_value";
     setting_uint32_value.type = VK_LAYER_SETTING_TYPE_UINT32_EXT;
     setting_uint32_value.pValues = &value_uint32;
-    setting_uint32_value.count = 1;
+    setting_uint32_value.valueCount = 1;
     settings.push_back(setting_uint32_value);
 
     std::uint64_t value_uint64 = static_cast<uint64_t>(1) << static_cast<uint64_t>(40);
@@ -624,7 +623,7 @@ TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     setting_uint64_value.pSettingName = "uint64_value";
     setting_uint64_value.type = VK_LAYER_SETTING_TYPE_UINT64_EXT;
     setting_uint64_value.pValues = &value_uint64;
-    setting_uint64_value.count = 1;
+    setting_uint64_value.valueCount = 1;
     settings.push_back(setting_uint64_value);
 
     float value_float = 76.1f;
@@ -633,7 +632,7 @@ TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     setting_float_value.pSettingName = "float_value";
     setting_float_value.type = VK_LAYER_SETTING_TYPE_FLOAT32_EXT;
     setting_float_value.pValues = &value_float;
-    setting_float_value.count = 1;
+    setting_float_value.valueCount = 1;
     settings.push_back(setting_float_value);
 
     double value_double = 76.1;
@@ -642,7 +641,7 @@ TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     setting_double_value.pSettingName = "double_value";
     setting_double_value.type = VK_LAYER_SETTING_TYPE_FLOAT64_EXT;
     setting_double_value.pValues = &value_double;
-    setting_double_value.count = 1;
+    setting_double_value.valueCount = 1;
     settings.push_back(setting_double_value);
 
     VkuFrameset value_frameset{76, 100, 10};
@@ -651,7 +650,7 @@ TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     setting_frameset_value.pSettingName = "frameset_value";
     setting_frameset_value.type = VK_LAYER_SETTING_TYPE_UINT32_EXT;
     setting_frameset_value.pValues = &value_frameset;
-    setting_frameset_value.count = sizeof(VkuFrameset) / sizeof(VkuFrameset::count);
+    setting_frameset_value.valueCount = sizeof(VkuFrameset) / sizeof(VkuFrameset::count);
     settings.push_back(setting_frameset_value);
 
     VkLayerSettingsCreateInfoEXT create_info;
@@ -660,20 +659,18 @@ TEST(test_layer_settings_util, vkuGetUnknownSettings_SingleCreateInfo) {
     create_info.settingCount = static_cast<uint32_t>(settings.size());
     create_info.pSettings = &settings[0];
 
-    const char* setting_names[] = {
-        "int32_value", "int64_value", "uint32_value", "uint64_value", "float_value", "double_value"
-    };
+    const char* setting_names[] = {"int32_value", "int64_value", "uint32_value", "uint64_value", "float_value", "double_value"};
     const std::uint32_t setting_name_count = static_cast<std::uint32_t>(std::size(setting_names));
 
     uint32_t unknown_settings_count = 0;
     vkuGetUnknownSettings(&create_info, setting_name_count, setting_names, &unknown_settings_count, nullptr);
-    EXPECT_EQ(2, unknown_settings_count);
+    EXPECT_EQ(2u, unknown_settings_count);
 
     std::vector<const char*> unknown_settings(unknown_settings_count);
 
     unknown_settings_count = 1;
     vkuGetUnknownSettings(&create_info, setting_name_count, setting_names, &unknown_settings_count, &unknown_settings[0]);
-    EXPECT_EQ(1, unknown_settings_count);
+    EXPECT_EQ(1u, unknown_settings_count);
     EXPECT_STREQ("bool_value", unknown_settings[0]);
 
     unknown_settings_count = 2;
@@ -692,7 +689,7 @@ TEST(test_layer_settings_util, vlGetUnknownSettings_MultipleCreateInfo) {
     setting_bool_value.pSettingName = "bool_value";
     setting_bool_value.type = VK_LAYER_SETTING_TYPE_BOOL32_EXT;
     setting_bool_value.pValues = &value_bool;
-    setting_bool_value.count = 1;
+    setting_bool_value.valueCount = 1;
     settingsA.push_back(setting_bool_value);
 
     std::int32_t value_int32 = 76;
@@ -701,7 +698,7 @@ TEST(test_layer_settings_util, vlGetUnknownSettings_MultipleCreateInfo) {
     setting_int32_value.pSettingName = "int32_value";
     setting_int32_value.type = VK_LAYER_SETTING_TYPE_INT32_EXT;
     setting_int32_value.pValues = &value_int32;
-    setting_int32_value.count = 1;
+    setting_int32_value.valueCount = 1;
     settingsA.push_back(setting_int32_value);
 
     std::int64_t value_int64 = static_cast<int64_t>(1) << static_cast<int64_t>(40);
@@ -710,7 +707,7 @@ TEST(test_layer_settings_util, vlGetUnknownSettings_MultipleCreateInfo) {
     setting_int64_value.pSettingName = "int64_value";
     setting_int64_value.type = VK_LAYER_SETTING_TYPE_INT64_EXT;
     setting_int64_value.pValues = &value_int64;
-    setting_int64_value.count = 1;
+    setting_int64_value.valueCount = 1;
     settingsA.push_back(setting_int64_value);
 
     std::uint32_t value_uint32 = 76u;
@@ -719,7 +716,7 @@ TEST(test_layer_settings_util, vlGetUnknownSettings_MultipleCreateInfo) {
     setting_uint32_value.pSettingName = "uint32_value";
     setting_uint32_value.type = VK_LAYER_SETTING_TYPE_UINT32_EXT;
     setting_uint32_value.pValues = &value_uint32;
-    setting_uint32_value.count = 1;
+    setting_uint32_value.valueCount = 1;
     settingsA.push_back(setting_uint32_value);
 
     std::uint64_t value_uint64 = static_cast<uint64_t>(1) << static_cast<uint64_t>(40);
@@ -728,7 +725,7 @@ TEST(test_layer_settings_util, vlGetUnknownSettings_MultipleCreateInfo) {
     setting_uint64_value.pSettingName = "uint64_value";
     setting_uint64_value.type = VK_LAYER_SETTING_TYPE_UINT64_EXT;
     setting_uint64_value.pValues = &value_uint64;
-    setting_uint64_value.count = 1;
+    setting_uint64_value.valueCount = 1;
     settingsA.push_back(setting_uint64_value);
 
     VkLayerSettingsCreateInfoEXT create_infoA;
@@ -745,7 +742,7 @@ TEST(test_layer_settings_util, vlGetUnknownSettings_MultipleCreateInfo) {
     setting_float_value.pSettingName = "float_value";
     setting_float_value.type = VK_LAYER_SETTING_TYPE_FLOAT32_EXT;
     setting_float_value.pValues = &value_float;
-    setting_float_value.count = 1;
+    setting_float_value.valueCount = 1;
     settingsB.push_back(setting_float_value);
 
     double value_double = 76.1;
@@ -754,7 +751,7 @@ TEST(test_layer_settings_util, vlGetUnknownSettings_MultipleCreateInfo) {
     setting_double_value.pSettingName = "double_value";
     setting_double_value.type = VK_LAYER_SETTING_TYPE_FLOAT64_EXT;
     setting_double_value.pValues = &value_double;
-    setting_double_value.count = 1;
+    setting_double_value.valueCount = 1;
     settingsB.push_back(setting_double_value);
 
     VkuFrameset value_frameset{76, 100, 10};
@@ -763,7 +760,7 @@ TEST(test_layer_settings_util, vlGetUnknownSettings_MultipleCreateInfo) {
     setting_frameset_value.pSettingName = "frameset_value";
     setting_frameset_value.type = VK_LAYER_SETTING_TYPE_UINT32_EXT;
     setting_frameset_value.pValues = &value_frameset;
-    setting_frameset_value.count = sizeof(VkuFrameset) / sizeof(VkuFrameset::count);
+    setting_frameset_value.valueCount = sizeof(VkuFrameset) / sizeof(VkuFrameset::count);
     settingsB.push_back(setting_frameset_value);
 
     VkLayerSettingsCreateInfoEXT create_infoB;
@@ -780,13 +777,13 @@ TEST(test_layer_settings_util, vlGetUnknownSettings_MultipleCreateInfo) {
 
     uint32_t unknown_settings_count = 0;
     vkuGetUnknownSettings(&create_infoA, setting_name_count, setting_names, &unknown_settings_count, nullptr);
-    EXPECT_EQ(2, unknown_settings_count);
+    EXPECT_EQ(2u, unknown_settings_count);
 
     std::vector<const char*> unknown_settings(unknown_settings_count);
 
     unknown_settings_count = 1;
     vkuGetUnknownSettings(&create_infoA, setting_name_count, setting_names, &unknown_settings_count, &unknown_settings[0]);
-    EXPECT_EQ(1, unknown_settings_count);
+    EXPECT_EQ(1u, unknown_settings_count);
     EXPECT_STREQ("bool_value", unknown_settings[0]);
 
     unknown_settings_count = 2;
